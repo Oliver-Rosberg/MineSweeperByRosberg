@@ -1,21 +1,42 @@
 package Square;
 
-public class Square {
+abstract public class Square {
     private boolean pressed;
-    private boolean flaged;
-    private boolean mined;
+    private boolean flagged;
+    private boolean revealed;
     private int number;
 
-    public void Square(boolean pressed, boolean flaged, boolean mined, int number){
+
+    public boolean isRevealed() {
+        return revealed;
+    }
+
+    public void setRevealed(boolean revealed) {
+        this.revealed = revealed;
+    }
+
+    public boolean isPressed() {
+        return pressed;
+    }
+
+    public void setPressed(boolean pressed) {
         this.pressed = pressed;
-        this.flaged = flaged;
-        this.mined = mined;
+    }
+
+    public boolean isFlaged() {
+        return flagged;
+    }
+
+    public void setFlaged(boolean flaged) {
+        this.flagged = flaged;
+    }
+
+    public int getNumber() {
+        return number;
+    }
+
+    public void setNumber(int number) {
         this.number = number;
     }
-    public void Square(){
-
-        
-    }
-
 
 }
