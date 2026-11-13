@@ -1,10 +1,18 @@
 package Square;
 
+import GameLogic.PlayerService;
+
 abstract public class Square {
-    private boolean pressed;
+
+
+    private boolean pressed = false;
     private boolean flagged;
     private boolean revealed;
     private int number;
+
+    PlayerService playerService = new PlayerService();
+
+abstract void pressedSquare();
 
 
     public boolean isRevealed() {
