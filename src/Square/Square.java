@@ -4,15 +4,18 @@ import GameLogic.PlayerService;
 
 abstract public class Square {
 
-
-    private boolean pressed = false;
     private boolean flagged;
     private boolean revealed;
-    private int number;
+    private int row;
+    private int col;
 
-    PlayerService playerService = new PlayerService();
 
-abstract void pressedSquare();
+    public Square(int row, int col) {
+        this.row = row;
+        this.col = col;
+    }
+
+    abstract void pressedSquare();
 
 
     public boolean isRevealed() {
@@ -23,28 +26,28 @@ abstract void pressedSquare();
         this.revealed = revealed;
     }
 
-    public boolean isPressed() {
-        return pressed;
-    }
-
-    public void setPressed(boolean pressed) {
-        this.pressed = pressed;
-    }
-
-    public boolean isFlaged() {
+    public boolean isFlagged() {
         return flagged;
     }
 
-    public void setFlaged(boolean flaged) {
-        this.flagged = flaged;
+    public void setFlagged(boolean flagged) {
+        this.flagged = flagged;
     }
 
-    public int getNumber() {
-        return number;
+    public int getRow() {
+        return row;
     }
 
-    public void setNumber(int number) {
-        this.number = number;
+    public void setRow(int row) {
+        this.row = row;
+    }
+
+    public int getCol() {
+        return col;
+    }
+
+    public void setCol(int col) {
+        this.col = col;
     }
 
 }

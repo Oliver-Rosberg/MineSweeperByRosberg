@@ -3,7 +3,10 @@ package JavaFx;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 
@@ -14,10 +17,11 @@ public class GameView extends Application {
         launch(args);
     }
 private GridPane grid;
-private Button[][] buttons = new Button[8][8];
+private Button[][] buttons = new Button[9][9];
 
     @Override
     public void start(Stage primaryStage) {
+        primaryStage.setTitle("Mine Sweeper");
         grid = new GridPane();
         buildGrid();
         Scene scene = new Scene(grid, 800,600);
@@ -33,11 +37,10 @@ private Button[][] buttons = new Button[8][8];
                 Button button = new Button();
                 buttons[row][col] = button;
                 grid.add(button, col, row);
-
-
-
             }
 
         }
     }
+    public void
+
 }
