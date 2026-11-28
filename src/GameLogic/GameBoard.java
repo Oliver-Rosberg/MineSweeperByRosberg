@@ -17,6 +17,10 @@ private int row;
 private int col;
 private int xMine;
 
+public GameBoard(){
+   buildBoard();
+}
+
 
     public void getRandomIndex(){
         row = random.nextInt(9);
@@ -92,7 +96,7 @@ private int xMine;
                 if (r == row && c == col){
                     continue;
                 }
-                if (r >= 0 && r < gameBoard.length && c >= 0 && c < gameBoard.length){
+                if (r >= 0 && r < gameBoard.length && c >= 0 && c < gameBoard[0].length){
                     adjacentSquares.add(gameBoard[r][c]);
                 }
             }

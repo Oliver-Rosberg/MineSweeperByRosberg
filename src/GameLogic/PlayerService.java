@@ -8,8 +8,10 @@ import java.util.List;
 
 public class PlayerService {
 
-    private boolean gameRunning;
+    private boolean gameRunning = true;
     private GameBoard gameBoard;
+    private int flaggs;
+    private int mines;
 
     public PlayerService (GameBoard gameBoard){
         this.gameBoard = gameBoard;
@@ -24,7 +26,17 @@ public class PlayerService {
     }
 
 
+    private int calculateMines(Square square){
+        flaggs = 0;
+        mines = 10;
+        while (flaggs < 10)
+            if (square.isFlagged() == true){
+                ++flaggs;
+                --mines;
 
+            }
+        return mines;
+    }
 
     //Högerklick
     public void flaggSquare(int row, int col){
@@ -47,6 +59,22 @@ public class PlayerService {
     }
 
     public void reveal(Square square) {
+if (!isGameRunning()){
+    return;
+}
+        if (square instanceof MinedSquare){
+            square.setRevealed(true);
+            for (int row = 0; row < 9; row++) {
+                for (int col = 0; col < 9; col++) {
+                    Square currentSquare = gameBoard.getSquare(row, col);
+                    if (currentSquare instanceof MinedSquare) {
+                        currentSquare.setRevealed(true);
+                    }
+                }
+            }
+            setGameRunning(false);
+        return;
+        }
 
         if (square.isRevealed() || square.isFlagged()) {
             return;

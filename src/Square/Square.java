@@ -1,7 +1,5 @@
 package Square;
 
-import GameLogic.PlayerService;
-
 abstract public class Square {
 
     private boolean flagged;
