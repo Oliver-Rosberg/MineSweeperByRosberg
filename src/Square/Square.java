@@ -13,9 +13,6 @@ abstract public class Square {
         this.col = col;
     }
 
-    abstract void pressedSquare();
-
-
     public boolean isRevealed() {
         return revealed;
     }
